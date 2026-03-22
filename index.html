@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RWA Sector Deep Analysis 2026 — Ondo, Plume, MANTRA & Others</title>
+<meta name="description" content="Глубокое исследование и сравнение блокчейн-проектов сектора RWA: Ondo Finance, Plume Network, MANTRA, Centrifuge, Maple Finance, Superstate, Clearpool. Анализ, прогнозы, социальные настроения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --bg4: #1e1e28;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0eee8;
+  --muted: #7a7888;
+  --subtle: #3a3848;
+  --accent: #c8b96a;
+  --accent2: #4a8fff;
+  --accent3: #5ec47a;
+  --accent4: #e07060;
+  --accent5: #a07fde;
+  --r: 6px;
+  --r2: 10px;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ---- GRAIN OVERLAY ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px 150px;
+}
+
+/* ---- HEADER ---- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(20px, 5vw, 80px);
+  position: sticky;
+  top: 0;
+  background: rgba(10,10,15,0.92);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+}
+.logo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav-pills {
+  display: flex;
+  gap: 4px;
+}
+.nav-pill {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.nav-pill:hover { color: var(--text); background: var(--bg3); }
+.nav-pill.active { background: var(--accent); color: #000; }
+
+/* ---- HERO ---- */
+.hero {
+  padding: clamp(60px, 10vw, 120px) clamp(20px, 5vw, 80px) clamp(40px, 6vw, 80px);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200,185,106,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  max-width: 800px;
+  margin-bottom: 28px;
+}
+h1 em { font-style: normal; color: var(--accent); }
+.hero-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-meta span { display: flex; align-items: center; gap: 6px; }
+.hero-meta span::before { content: '//'; color: var(--subtle); }
+
+/* ---- STATS BAR ---- */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  padding: 28px clamp(20px, 4vw, 48px);
+  border-right: 1px solid var(--border);
+  animation: fadeUp 0.5s ease backwards;
+}
+.stat:last-child { border-right: none; }
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-family: var(--font-head);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- LAYOUT ---- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 80px);
+}
+.section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+h2 {
+  font-family: var(--font-head);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+h3 {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---- CARDS ---- */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 24px 28px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+/* ---- PROJECT TABS ---- */
+.proj-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.ptab {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ptab:hover { color: var(--text); border-color: var(--border2); }
+.ptab.active { border-color: var(--accent); color: var(--accent); background: rgba(200,185,106,0.06); }
+
+/* ---- PROJECT CARD ---- */
+.proj-panel { display: none; }
+.proj-panel.active { display: block; animation: fadeUp 0.3s ease; }
+.proj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media(max-width:768px) { .proj-grid { grid-template-columns: 1fr; } }
+.proj-main {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 28px;
+}
+.proj-accent-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+.proj-name {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.proj-type {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.proj-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.pm {
+  background: var(--bg3);
+  border-radius: var(--r);
+  padding: 12px 14px;
+}
+.pm-label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.pm-val { font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--text); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+.tag-gold { background: rgba(200,185,106,0.1); color: var(--accent); border: 1px solid rgba(200,185,106,0.2); }
+.tag-blue { background: rgba(74,143,255,0.1); color: var(--accent2); border: 1px solid rgba(74,143,255,0.2); }
+.tag-green { background: rgba(94,196,122,0.1); color: var(--accent3); border: 1px solid rgba(94,196,122,0.2); }
+.tag-red { background: rgba(224,112,96,0.1); color: var(--accent4); border: 1px solid rgba(224,112,96,0.2); }
+.tag-purple { background: rgba(160,127,222,0.1); color: var(--accent5); border: 1px solid rgba(160,127,222,0.2); }
+
+.proj-desc { font-size: 15px; line-height: 1.7; color: rgba(240,238,232,0.75); margin-bottom: 20px; font-family: var(--font-body); }
+
+.score-item { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.score-name { font-family: var(--font-head); font-size: 12px; color: var(--muted); width: 150px; flex-shrink: 0; letter-spacing: 0.04em; }
+.score-track { flex: 1; height: 4px; background: var(--subtle); border-radius: 2px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 2px; }
+.score-num { font-family: var(--font-mono); font-size: 12px; color: var(--text); width: 28px; text-align: right; }
+
+.list-block { margin: 0; padding: 0; list-style: none; }
+.list-block li {
+  font-size: 13px;
+  color: rgba(240,238,232,0.65);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-body);
+}
+.list-block li::before { content: '—'; color: var(--subtle); flex-shrink: 0; margin-top: 1px; }
+.list-block li:last-child { border-bottom: none; }
+
+/* ---- COMPARISON TABLE ---- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 700px; }
+thead th {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border2);
+  text-align: left;
+  white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+tbody tr:hover { background: var(--bg3); }
+tbody tr:last-child { border-bottom: none; }
+td {
+  padding: 14px 16px;
+  color: rgba(240,238,232,0.8);
+  font-family: var(--font-body);
+  vertical-align: middle;
+}
+td:first-child { font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--text); }
+.risk-low { color: var(--accent3); font-family: var(--font-mono); font-size: 11px; }
+.risk-med { color: var(--accent); font-family: var(--font-mono); font-size: 11px; }
+.risk-high { color: var(--accent4); font-family: var(--font-mono); font-size: 11px; }
+
+/* ---- CHART CONTAINERS ---- */
+.chart-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+}
+.chart-title {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.chart-legend span { display: flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 8px; height: 8px; border-radius: 1px; flex-shrink: 0; }
+.chart-wrap { position: relative; width: 100%; }
+
+/* ---- SOCIAL CARDS ---- */
+.social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.social-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 22px 24px;
+}
+.social-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head);
+  font-size: 14px; font-weight: 700;
+  flex-shrink: 0;
+}
+.sentiment-bar { height: 3px; border-radius: 2px; margin: 14px 0; }
+.social-text { font-size: 13px; color: rgba(240,238,232,0.65); line-height: 1.65; font-family: var(--font-body); }
+
+/* ---- FORECAST ---- */
+.forecast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.fc-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 24px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.fc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.fc-bull::before { background: var(--accent3); }
+.fc-bear::before { background: var(--accent4); }
+.fc-neutral::before { background: var(--accent); }
+.fc-name { font-family: var(--font-head); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.verdict {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.verdict-bull { background: rgba(94,196,122,0.12); color: var(--accent3); border: 1px solid rgba(94,196,122,0.2); }
+.verdict-bear { background: rgba(224,112,96,0.12); color: var(--accent4); border: 1px solid rgba(224,112,96,0.2); }
+.verdict-neutral { background: rgba(200,185,106,0.12); color: var(--accent); border: 1px solid rgba(200,185,106,0.2); }
+.fc-text { font-size: 13px; color: rgba(240,238,232,0.65); line-height: 1.65; font-family: var(--font-body); margin-bottom: 12px; }
+.prob-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.prob-label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.prob-bar { flex: 1; height: 3px; background: var(--subtle); border-radius: 2px; overflow: hidden; }
+.prob-fill { height: 100%; border-radius: 2px; }
+.prob-val { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text); min-width: 32px; text-align: right; }
+
+/* ---- MACRO BLOCK ---- */
+.macro-block {
+  background: linear-gradient(135deg, rgba(200,185,106,0.05), rgba(74,143,255,0.04));
+  border: 1px solid rgba(200,185,106,0.15);
+  border-radius: var(--r2);
+  padding: 32px 36px;
+  margin-top: 24px;
+}
+.macro-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 12px; letter-spacing: -0.01em; }
+.macro-text { font-size: 15px; color: rgba(240,238,232,0.75); line-height: 1.75; font-family: var(--font-body); }
+
+/* ---- FOOTER ---- */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 36px clamp(20px, 5vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: gap;
+  gap: 16px;
+}
+.footer-text { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.footer-disc { font-size: 12px; color: var(--muted); font-family: var(--font-body); font-style: italic; max-width: 500px; }
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeUp 0.6s ease backwards; }
+.fade-in:nth-child(1) { animation-delay: 0.05s; }
+.fade-in:nth-child(2) { animation-delay: 0.10s; }
+.fade-in:nth-child(3) { animation-delay: 0.15s; }
+.fade-in:nth-child(4) { animation-delay: 0.20s; }
+
+/* ---- DIVIDER ---- */
+hr.soft { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:600px) {
+  .nav-pills { display: none; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-metrics { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- SCROLL PROGRESS ---- */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">// RWA_REPORT_2026</div>
+  <nav class="nav-pills">
+    <button class="nav-pill active" onclick="scrollTo('#overview')">Обзор</button>
+    <button class="nav-pill" onclick="scrollTo('#projects')">Проекты</button>
+    <button class="nav-pill" onclick="scrollTo('#compare')">Сравнение</button>
+    <button class="nav-pill" onclick="scrollTo('#social')">Комьюнити</button>
+    <button class="nav-pill" onclick="scrollTo('#forecast')">Прогноз</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Аналитический отчёт · Март 2026</div>
+  <h1>RWA-блокчейны:<br>кто <em>выживет</em> и<br>кто <em>победит</em></h1>
+  <div class="hero-meta">
+    <span>7 проектов проанализировано</span>
+    <span>Данные актуальны на Q1 2026</span>
+    <span>Прогноз до 2027</span>
+    <span>Ondo · MANTRA · Plume · Centrifuge · Maple · Superstate · Clearpool</span>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat fade-in"><span class="stat-val">$12B+</span><span class="stat-label">On-chain RWA TVL</span></div>
+  <div class="stat fade-in"><span class="stat-val">+140%</span><span class="stat-label">Рост за 15 месяцев</span></div>
+  <div class="stat fade-in"><span class="stat-val">$9B+</span><span class="stat-label">Токенизированных трежерис</span></div>
+  <div class="stat fade-in"><span class="stat-val">$16T</span><span class="stat-label">Прогноз рынка к 2030</span></div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">01 //</span>
+      <h2>Состояние сектора RWA</h2>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Структура on-chain RWA рынка (март 2026, млрд $)</div>
+      <div class="chart-legend">
+        <span><i style="background:#5ec47a"></i>Частный кредит</span>
+        <span><i style="background:#4a8fff"></i>Трежерис & облигации</span>
+        <span><i style="background:#c8b96a"></i>Недвижимость</span>
+        <span><i style="background:#a07fde"></i>Акции & ETF</span>
+        <span><i style="background:#7a7888"></i>Прочее</span>
+      </div>
+      <div class="chart-wrap" style="height:240px"><canvas id="sectorChart"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:12px;font-size:15px">Институциональная волна</h3>
+        <p style="font-size:14px;color:rgba(240,238,232,0.65);font-family:var(--font-body);line-height:1.7">BlackRock (BUIDL), Franklin Templeton, JPMorgan, Goldman Sachs активно двигаются в сегмент. Токенизация воспринимается институтами как инфраструктура, а не эксперимент. BUIDL фонд BlackRock превысил $500 млн за первый год.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;font-size:15px">Регуляторная ясность</h3>
+        <p style="font-size:14px;color:rgba(240,238,232,0.65);font-family:var(--font-body);line-height:1.7">SEC закрыла расследование Ondo без обвинений (ноябрь 2025). EU MiCA вступила в полную силу. UAE VARA выдала первые DeFi-лицензии. UK DSS расширяет sandbox. Формируется международный правовой каркас.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;font-size:15px">DeFi-нативность vs институционализм</h3>
+        <p style="font-size:14px;color:rgba(240,238,232,0.65);font-family:var(--font-body);line-height:1.7">Острый разлом подходов: Ondo/Centrifuge — compliance-first и институциональный фокус, Plume — crypto-native и розничная аудитория. Оба трека растут параллельно с разными аудиториями и токеномикой.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;font-size:15px">AI + RWA конвергенция</h3>
+        <p style="font-size:14px;color:rgba(240,238,232,0.65);font-family:var(--font-body);line-height:1.7">AI-агенты для автоматизации DeFi-торговли токенизированными активами становятся реальностью. Ondo & Galaxy обсуждают autonomous treasury agents. Plume интегрирует AI-оракулы для оценки RWA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">02 //</span>
+      <h2>Детальный анализ проектов</h2>
+    </div>
+
+    <div class="proj-tabs">
+      <button class="ptab active" onclick="showProj(0)">Ondo Finance</button>
+      <button class="ptab" onclick="showProj(1)">MANTRA</button>
+      <button class="ptab" onclick="showProj(2)">Plume Network</button>
+      <button class="ptab" onclick="showProj(3)">Centrifuge</button>
+      <button class="ptab" onclick="showProj(4)">Maple Finance</button>
+      <button class="ptab" onclick="showProj(5)">Superstate</button>
+      <button class="ptab" onclick="showProj(6)">Clearpool</button>
+    </div>
+
+    <div id="proj-panels"></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">03 //</span>
+      <h2>Сравнительный анализ</h2>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:28px">
+      <table>
+        <thead>
+          <tr>
+            <th>Проект</th>
+            <th>TVL / AUM</th>
+            <th>Market Cap</th>
+            <th>Тип</th>
+            <th>Инвесторы (ключевые)</th>
+            <th>Биржи</th>
+            <th>Риск</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ondo Finance</td><td>$2.75B</td><td>$1.26B</td><td>Трежерис & акции</td><td>BlackRock, Google, Mastercard</td><td>Binance, Coinbase, Bybit</td><td class="risk-low">НИЗКИЙ</td></tr>
+          <tr><td>MANTRA</td><td>$300M+</td><td>~$80M*</td><td>L1 RWA-инфраструктура</td><td>DAMAC ($1B), MAG ($500M)</td><td>Binance, OKX, KuCoin</td><td class="risk-high">ВЫСОКИЙ</td></tr>
+          <tr><td>Plume Network</td><td>$47M</td><td>$63M</td><td>L1 RWAfi экосистема</td><td>Apollo Global, Brevan Howard, YZi Labs</td><td>Coinbase, Binance, Upbit</td><td class="risk-med">СРЕДНИЙ</td></tr>
+          <tr><td>Centrifuge</td><td>$1B+</td><td>$420M</td><td>Частный кредит</td><td>Spark ($200M), S&P DJ</td><td>Binance, Kraken, OKX</td><td class="risk-low">НИЗКИЙ</td></tr>
+          <tr><td>Maple Finance</td><td>$4.59B</td><td>~$180M</td><td>Институц. кредит</td><td>Tiger Global, Framework</td><td>Binance, Coinbase, OKX</td><td class="risk-low">НИЗКИЙ</td></tr>
+          <tr><td>Superstate</td><td>$310M</td><td>Частная</td><td>Трежерис токены</td><td>a16z, Coinbase Ventures</td><td>Нет публичного листинга</td><td class="risk-low">НИЗКИЙ</td></tr>
+          <tr><td>Clearpool</td><td>~$200M</td><td>Малый</td><td>Uncollat. кредит</td><td>Ripple, HashKey</td><td>Gate.io, Bybit, OKX</td><td class="risk-med">СРЕДНИЙ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:28px">* MCap MANTRA пост-ребрендинга (1:4 сплит, март 2026), данные приближённые</p>
+
+    <div class="grid-2">
+      <div class="chart-box">
+        <div class="chart-title">TVL / AUM сравнение (млрд $)</div>
+        <div class="chart-wrap" style="height:280px"><canvas id="tvlChart"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Радар: позиционирование по осям</div>
+        <div class="chart-legend">
+          <span><i style="background:#4a8fff"></i>Ondo</span>
+          <span><i style="background:#5ec47a"></i>Plume</span>
+          <span><i style="background:#c8b96a"></i>MANTRA</span>
+          <span><i style="background:#a07fde"></i>Centrifuge</span>
+          <span><i style="background:#e07060"></i>Maple</span>
+        </div>
+        <div class="chart-wrap" style="height:280px"><canvas id="radarChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">04 //</span>
+      <h2>Соцсети & настроения сообщества</h2>
+    </div>
+
+    <div class="chart-box" style="margin-bottom:28px">
+      <div class="chart-title">X (Twitter) подписчики (тыс.) & индекс настроения (0–100)</div>
+      <div class="chart-legend">
+        <span><i style="background:#4a8fff"></i>Подписчики (тыс.)</span>
+        <span><i style="background:#5ec47a"></i>Индекс настроения</span>
+      </div>
+      <div class="chart-wrap" style="height:240px"><canvas id="socialChart"></canvas></div>
+    </div>
+
+    <div class="social-grid" id="social-cards"></div>
+  </div>
+</section>
+
+<!-- FORECAST -->
+<section id="forecast" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">05 //</span>
+      <h2>Прогноз на 1–2 года (2026–2027)</h2>
+    </div>
+
+    <div class="chart-box" style="margin-bottom:28px">
+      <div class="chart-title">Вероятность успеха (%) & потенциал роста TVL (x)</div>
+      <div class="chart-legend">
+        <span><i style="background:#5ec47a"></i>Вероятность успеха (%)</span>
+        <span><i style="background:#4a8fff66"></i>Потенциал роста TVL (x)</span>
+      </div>
+      <div class="chart-wrap" style="height:260px"><canvas id="forecastChart"></canvas></div>
+    </div>
+
+    <div class="forecast-grid" id="forecast-cards"></div>
+
+    <div class="macro-block">
+      <div class="macro-title">Макро-прогноз сектора RWA к 2027</div>
+      <div class="macro-text">Рынок on-chain RWA перешёл $12B в марте 2026 и по прогнозам отраслевых аналитиков может достичь <strong>$50–100B к концу 2026</strong> и <strong>$200–500B к 2027</strong> при условии принятия US CLARITY Act и расширения EU MiCA. Частный кредит ($18B+ active loans) и токенизированные трежерис ($9B+) — два ведущих сегмента. Токенизация акций через Ondo Global Markets — новый frontier 2026–2027. Победителями цикла, вероятно, окажутся проекты с реальными институциональными партнёрами, действующими продуктами и регуляторными разрешениями — не те, кто создал больший хайп в Twitter.</div>
+    </div>
+
+    <div style="margin-top:28px">
+      <h3 style="margin-bottom:16px;font-size:16px">Что закрывает каждый проект для аудитории</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Потребность аудитории</th><th>Лучший выбор</th><th>Альтернатива</th></tr></thead>
+          <tbody>
+            <tr><td>Безопасный on-chain доход от трежерис</td><td>Ondo Finance</td><td>Superstate</td></tr>
+            <tr><td>Институциональное on-chain кредитование</td><td>Maple Finance</td><td>Centrifuge</td></tr>
+            <tr><td>Частный кредит & структурные продукты</td><td>Centrifuge</td><td>Clearpool</td></tr>
+            <tr><td>Crypto-native DeFi с RWA-доходностью</td><td>Plume Network</td><td>Clearpool</td></tr>
+            <tr><td>Compliance L1 для ОАЭ / MENA рынков</td><td>MANTRA*</td><td>—</td></tr>
+            <tr><td>TradFi-first токенизация без DeFi-риска</td><td>Superstate</td><td>Ondo (OUSG)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:8px">* При условии восстановления доверия после flash crash 2025</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2026 RWA Sector Report // Данные: rwa.xyz, CoinGecko, DeFiLlama, публичные заявления команд</div>
+  <div class="footer-disc">Данный отчёт носит исключительно информационный характер и не является инвестиционной рекомендацией. Криптоактивы сопряжены с высоким уровнем риска.</div>
+</footer>
+
+<script>
+// ---- DATA ----
+const projects = [
+  {
+    id: 0, name: "Ondo Finance", color: "#4a8fff", initials: "ON",
+    tvl: "$2.75B", mcap: "$1.26B", ath: "$2.14", cur: "$0.258",
+    chain: "Ethereum + multi-chain", token: "ONDO",
+    type: "Токенизированные трежерис & акции",
+    approach: "Институциональный, compliance-first. Демократизация доступа к инструментам TradFi через строгое соблюдение регуляторных требований. Единственный проект, который прошёл через полное расследование SEC и вышел чистым.",
+    products: ["OUSG — токенизированный ETF трежерис BlackRock ($1.1B+)","USDY — yield-bearing stablecoin с backing трежерисами","Ondo Global Markets — токенизированные акции США в 30 странах","Ondo Chain — L1 для институциональных RWA","SWEEP Fund — $200M с State Street & Galaxy (2026)"],
+    investors: ["BlackRock (стратег & product partner)","Google (инфраструктура)","Mastercard","Pantera Capital","Coinbase Ventures","Franklin Templeton"],
+    exchanges: ["Binance","Coinbase","Bybit","Kraken","OKX","dYdX","Gate.io"],
+    milestones: ["SEC закрыла расследование без обвинений (ноябрь 2025)","EU-лицензия: токенизированные акции в 30 странах","Запуск Ondo Chain mainnet (март 2025)","TVL: $1B (март 2025) → $2.75B (март 2026)","45% доля рынка токенизированных трежерис"],
+    tags: ["gold","Топ-1 TVL","gold","SEC-cleared","blue","BlackRock partner","green","EU licensed"],
+    scores: {tvl:95, institution:98, compliance:95, community:72, innovation:85, safety:80},
+    verdict: "bull", verdictText: "БЫЧИЙ ПРОГНОЗ"
+  },
+  {
+    id: 1, name: "MANTRA", color: "#c8b96a", initials: "MA",
+    tvl: "$300M+", mcap: "~$80M*", ath: "$9.04 (OM)", cur: "~$0.053",
+    chain: "MANTRA Chain (Cosmos SDK L1)", token: "MANTRA (ex-OM, 1:4 сплит)",
+    type: "RWA Layer 1 блокчейн — инфраструктура токенизации",
+    approach: "Compliance-first L1 с встроенными модулями KYC/AML. Фокус на MENA рынке и ОАЭ. Первая VARA-лицензия в истории DeFi. Сильнейшие TradFi-партнёрства в регионе при катастрофическом кризисе доверия розничных инвесторов.",
+    products: ["MANTRA Chain (10k TPS, EVM+Cosmos совместимость)","MANTRA DID — soulbound NFT идентичность","MANTRA Guard — compliance модуль on-chain","MantraUSD — stablecoin (в разработке)","MANTRA DEX — децентрализованная торговля"],
+    investors: ["DAMAC Group ($1B партнёрство — токенизация недвижимости)","MAG Group ($500M)","Google Cloud (инфраструктура)"],
+    exchanges: ["Binance","OKX (конфликт)","KuCoin","Huobi","Gate.io"],
+    milestones: ["VARA license в Дубае — первая DeFi-лицензия (февраль 2025)","Сделка с DAMAC $1B (Q1 2025)","Flash crash -90% за минуты (апрель 2025, -$5.5B MCap)","Программа buyback $25M","Ребрендинг OM→MANTRA, 1:4 сплит (март 2026)"],
+    tags: ["gold","VARA licensed","red","Flash crash 2025","red","OKX конфликт","purple","Ребрендинг 2026"],
+    scores: {tvl:52, institution:65, compliance:80, community:35, innovation:72, safety:22},
+    verdict: "bear", verdictText: "ВЫСОКИЙ РИСК"
+  },
+  {
+    id: 2, name: "Plume Network", color: "#5ec47a", initials: "PL",
+    tvl: "$47M", mcap: "$63M", ath: "$0.247", cur: "$0.012",
+    chain: "L1 + EVM-совместимая L2 (dual architecture)", token: "PLUME",
+    type: "Crypto-native RWAfi блокчейн для розничных пользователей",
+    approach: "Crypto-native подход — RWA как DeFi-примитивы, а не просто токенизация TradFi-инструментов. Самая крупная розничная RWA-база в индустрии (280K+ холдеров). Фокус на доступность и DeFi-компосабельность.",
+    products: ["Plume Genesis Mainnet (июль 2025)","pUSD — нативный stablecoin (партнёрство с M0)","Plume Skylink — cross-chain yield на 18 сетях","Nest — стейкинг RWA ($47M TVL)","Plume Portal — интерфейс всей экосистемы"],
+    investors: ["Apollo Global Management (стратегический)","Brevan Howard Digital","Binance Labs (YZi Labs)","Haun Ventures","Republic Capital","Galaxy Digital"],
+    exchanges: ["Coinbase","Binance","Upbit (KRW pair)","BitMart","MEXC","LBank","BingX"],
+    milestones: ["Привлечено $30M","280K+ RWA-холдеров (#1 в секторе)","SEC transfer agent статус","Обогнала XRP Ledger в топ-10 RWA протоколов (февраль 2026)","Анлок 1.37B токенов (январь 2026) — давление на цену","CZ (Binance) публично отреагировал: +17% за 24ч"],
+    tags: ["green","280K+ RWA holders","blue","Apollo backed","blue","SEC transfer agent","purple","#1 retail base"],
+    scores: {tvl:30, institution:55, compliance:70, community:80, innovation:90, safety:32},
+    verdict: "neutral", verdictText: "ВЫСОКИЙ ПОТЕНЦИАЛ / ВЫСОКИЙ РИСК"
+  },
+  {
+    id: 3, name: "Centrifuge", color: "#a07fde", initials: "CE",
+    tvl: "$1B+", mcap: "$420M", ath: "n/a", cur: "CFG token",
+    chain: "Polkadot parachain + 6 EVM chains (V3)", token: "CFG",
+    type: "Частный кредит & структурированные кредитные продукты",
+    approach: "B2B инфраструктура — конвертация реальных долговых инструментов (торговое финансирование, ипотека, потребительский кредит) в NFT для DeFi-пулов ликвидности. OG-проект: первый RWA в MakerDAO ещё в 2021.",
+    products: ["Centrifuge V3 — 6 EVM сетей одновременно","Tinlake — токенизированные кредитные пулы","JTRSY — Treasury fund ($200M от Spark)","Интеграция с Aave, Sky (MakerDAO), Morpho","Centrifuge RWA Launchpad (совместно с Plume)"],
+    investors: ["Spark Protocol ($200M Tokenization Grand Prix)","BlackRock/Securitize (партнёры)","S&P Dow Jones Indices","Coinbase Ventures","IOSG Ventures","Greenfield Capital"],
+    exchanges: ["Binance","Kraken","OKX","Bitfinex","Gate.io"],
+    milestones: ["Первый RWA в MakerDAO (2021) — пионер отрасли","$2B+ токенизированных активов (с 2021)","Победа в Spark $1B Grand Prix (+$200M аллокация)","Партнёрство с S&P Dow Jones Indices","TVL $1B+ (март 2026)"],
+    tags: ["green","Pioneer RWA 2021","green","$1B+ TVL","blue","S&P DJ Partner","gold","Spark Winner"],
+    scores: {tvl:80, institution:88, compliance:82, community:62, innovation:78, safety:78},
+    verdict: "bull", verdictText: "СТАБИЛЬНЫЙ РОСТ"
+  },
+  {
+    id: 4, name: "Maple Finance", color: "#e07060", initials: "MP",
+    tvl: "$4.59B", mcap: "~$180M", ath: "n/a", cur: "SYRUP token",
+    chain: "Ethereum + Solana", token: "SYRUP (ex-MPL)",
+    type: "Институциональный on-chain кредитный рынок",
+    approach: "Онлайн-банк для DeFi — андеррайтинг TradFi-уровня при прозрачности блокчейна. Два трека: permissioned пулы для институтов + permissionless Syrup для retail. Полное восстановление репутации после дефолтов 2022.",
+    products: ["Maple Pools — институциональные кредитные пулы","syrupUSDC / syrupUSDT — permissionless yield (~6%)","Cash Management — treasury yield для корпораций","Blue Chip Secured — обеспеченные кредиты BTC/ETH","Maple Direct — bi-lateral институциональные займы"],
+    investors: ["Tiger Global","Framework Ventures","Polygon Ventures","Distributed Global","Nansen (партнёрство)"],
+    exchanges: ["Binance","Coinbase","OKX","Uniswap V3 (DEX)","Camelot (Arbitrum)"],
+    milestones: ["Кризис 2022: дефолты $36M (Orthogonal Trading)","Rebuild и перезапуск Maple V2 (2023)","AUM: $100M → $4.59B (2024–2025, рост x46)","MAS лицензия Сингапур (2025)","800 институциональных аллокаторов (2025)","Запуск syrupUSDC — top 10 yield продукт DeFi"],
+    tags: ["green","$4.59B AUM","green","x46 рост 2024","blue","MAS licensed","gold","800 институтов"],
+    scores: {tvl:98, institution:90, compliance:78, community:68, innovation:72, safety:70},
+    verdict: "bull", verdictText: "ТОПОВЫЙ РОСТ"
+  },
+  {
+    id: 5, name: "Superstate", color: "#a07fde", initials: "SP",
+    tvl: "$310M", mcap: "Частная компания", ath: "—", cur: "Нет публичного токена",
+    chain: "Ethereum", token: "USCC, USTB (product tokens)",
+    type: "Токенизированные государственные ценные бумаги США",
+    approach: "TradFi-первый подход — строгое регулирование, минимальный DeFi-риск. Продукт для квалифицированных инвесторов. Нет публичного токена = нет спекуляции и токен-скандалов. Основан экс-руководителем Compound.",
+    products: ["USCC — токенизированные краткосрочные US gov securities ($420M)","USTB — US Treasury Bills token ($310M)","На рассмотрении: корпоративные облигации","Планируется: multi-asset RWA fund"],
+    investors: ["a16z Crypto (lead)","Coinbase Ventures","Distributed Global","Naval Ravikant","Robot Ventures"],
+    exchanges: ["Нет публичного листинга","OTC институциональный","Доступно через DeFi протоколы (Aave, Compound)"],
+    milestones: ["Основан Robert Leshner (создатель Compound)","Победа в Spark $1B Grand Prix (+$200M аллокация)","USCC $420M — топ-3 токенизированных трежерис","SEC-зарегистрированный инвестиционный советник","Интеграция в Aave V3 как collateral"],
+    tags: ["blue","a16z backed","blue","Robert Leshner","green","No token drama","green","SEC registered"],
+    scores: {tvl:60, institution:95, compliance:99, community:35, innovation:60, safety:90},
+    verdict: "bull", verdictText: "ТИХИЙ ЧЕМПИОН"
+  },
+  {
+    id: 6, name: "Clearpool", color: "#4a8fff", initials: "CL",
+    tvl: "~$200M", mcap: "Малый", ath: "n/a", cur: "CPOOL token",
+    chain: "Ethereum + Polygon + Avalanche", token: "CPOOL",
+    type: "Необеспеченный институциональный кредит + RWA Exchange",
+    approach: "Первый децентрализованный рынок under-collateralized институционального кредитования. Уникальный «ETF-model» для RWA через Port (RWA Exchange-Traded Pools). Партнёрства с Jane Street и Mountain USDM.",
+    products: ["Clearpool Prime — permissioned кредитные пулы","Port — RWA Exchange-Traded Pools (ETF-model)","Ozean — compliance L2 на базе OP Stack (в разработке)","Poseidon — расширенная кредитная экосистема","Clearpool Credit Vaults — structured products"],
+    investors: ["Ripple (стратегический)","HashKey Capital","Sequoia India","Sino Global Capital","Wintermute (market making)"],
+    exchanges: ["Gate.io","Bybit","OKX","Uniswap V3","KuCoin"],
+    milestones: ["MAS лицензия Сингапур","Партнёрство с Mountain USDM (BlackRock-backed stablecoin)","Партнёрство с Jane Street (market making)","Запуск Port RWA Exchange","Интеграция с Avalanche Spruce subnet"],
+    tags: ["blue","MAS licensed","blue","Jane Street partner","gold","RWA ETF model","purple","Ripple backed"],
+    scores: {tvl:40, institution:70, compliance:75, community:45, innovation:80, safety:52},
+    verdict: "neutral", verdictText: "НИШЕВЫЙ ИГРОК"
+  }
+];
+
+const socialData = [
+  {
+    name: "Ondo Finance", initials: "ON", color: "#4a8fff", colorBg: "rgba(74,143,255,0.12)",
+    followers: "~180K", sentiment: 72,
+    sentimentColor: "#5ec47a",
+    tags: [{t:"Бычий консенсус",c:"green"},{t:"Институц. нарратив",c:"green"},{t:"Анлок-давление",c:"red"}],
+    text: "Сообщество разделено: «технические медведи» указывают на паттерны разворота и давление токен-анлоков, фундаменталисты — на $2.75B TVL и 45% долю рынка трежерис. Запуск Ondo Perps и расширение в Европу поддерживают позитивный фон. Институциональный нарратив доминирует в Twitter."
+  },
+  {
+    name: "MANTRA", initials: "MA", color: "#c8b96a", colorBg: "rgba(200,185,106,0.12)",
+    followers: "~402K", sentiment: 38,
+    sentimentColor: "#e07060",
+    tags: [{t:"Токен -99% от ATH",c:"red"},{t:"Осторожный оптимизм",c:"neutral"},{t:"OKX конфликт",c:"red"}],
+    text: "Катастрофический flash crash апреля 2025 уничтожил доверие розничных инвесторов. Обвинения в манипуляции от OKX, тяжбы не завершены. Ребрендинг OM→MANTRA (1:4 сплит, март 2026) расценивается сообществом как попытка «перезапуска». Ядро комьюнити (402K подписчиков — самый крупный аккаунт в секторе) сохраняет веру в партнёрства с DAMAC и MAG."
+  },
+  {
+    name: "Plume Network", initials: "PL", color: "#5ec47a", colorBg: "rgba(94,196,122,0.12)",
+    followers: "Быстрый рост", sentiment: 65,
+    sentimentColor: "#c8b96a",
+    tags: [{t:"280K+ RWA-холдеров",c:"green"},{t:"CZ-эффект +17%",c:"green"},{t:"Анлок-критика",c:"red"}],
+    text: "CZ (Binance) лично отреагировал на новость о Plume, что вызвало +17% за 24 часа. Критика сосредоточена на механике наград и масштабном анлоке января 2026 (1.37B токенов = 39.75% supply). Рост числа RWA-холдеров (+44.19% за 30 дней) — самый быстрый в секторе. Розничная база несравнима ни с кем."
+  },
+  {
+    name: "Centrifuge", initials: "CE", color: "#a07fde", colorBg: "rgba(160,127,222,0.12)",
+    followers: "B2B-фокус", sentiment: 70,
+    sentimentColor: "#5ec47a",
+    tags: [{t:"Стабильный позитив",c:"green"},{t:"B2B нарратив",c:"blue"},{t:"Spark Winner",c:"green"}],
+    text: "Наименее «хайповый» из всех — аудитория преимущественно B2B: DeFi-протоколы и TradFi-институты. Победа в Spark $1B Tokenization Grand Prix получила широкое освещение. Партнёрства с S&P Dow Jones и победы в тендерах MakerDAO формируют устойчивый нарратив без спекулятивной пены."
+  },
+  {
+    name: "Maple Finance", initials: "MP", color: "#e07060", colorBg: "rgba(224,112,96,0.12)",
+    followers: "Активная аудитория", sentiment: 74,
+    sentimentColor: "#5ec47a",
+    tags: [{t:"Рост x46 за 2024",c:"green"},{t:"$4.59B AUM",c:"green"},{t:"Репутация восстановлена",c:"green"}],
+    text: "Maple полностью восстановила репутацию после дефолтов 2022 года. Запуск syrupUSDC/syrupUSDT — permissionless продукты — привлёк retail-аудиторию. Сообщество хвалит прозрачность андеррайтинга и рост до 800 институциональных аллокаторов. История «comeback» воспринимается позитивно."
+  },
+  {
+    name: "Superstate", initials: "SP", color: "#a07fde", colorBg: "rgba(160,127,222,0.12)",
+    followers: "LinkedIn-фокус", sentiment: 80,
+    sentimentColor: "#5ec47a",
+    tags: [{t:"a16z backed",c:"blue"},{t:"Нет токен-скандалов",c:"green"},{t:"TradFi аудитория",c:"blue"}],
+    text: "Нет публичного токена — нет спекулянтов и хейтеров. Коммуникация через профессиональные каналы (LinkedIn, конференции). Credibility очень высокая в TradFi-кругах, но практически нет розничного нарратива в Twitter. Robert Leshner — один из наиболее уважаемых основателей в DeFi."
+  }
+];
+
+const forecastData = [
+  {
+    name: "Ondo Finance", verdict: "bull", verdictText: "ВЫСОКАЯ ВЕРОЯТНОСТЬ",
+    prob: 88, tvlX: 3, color: "#5ec47a",
+    potential: "Запуск Ondo Chain mainnet (полный L1), расширение токенизированных акций на Solana, SWEEP ($200M фонд с State Street/Galaxy), EU-лицензия на 30 стран. Принятие US CLARITY Act — мощный катализатор. Цель TVL $5–8B к 2027.",
+    risks: "Токен-анлоки давят на цену ONDO. Зависимость от регуляторного темпа в США. Конкуренция от Franklin Templeton, BlackRock (BUIDL). Ставки ФРС — если снижаются, доходность OUSG падает."
+  },
+  {
+    name: "MANTRA", verdict: "bear", verdictText: "НИЗКАЯ–СРЕДНЯЯ",
+    prob: 32, tvlX: 1.5, color: "#e07060",
+    potential: "Если ребрендинг + ликвидация токсичного токен-нарратива сработает — партнёрства DAMAC ($1B) и MAG ($500M) реальны. VARA-лицензия уникальна в MENA. MultiVM Layer 1 технически сильный при наличии доверия.",
+    risks: "Нерешённый конфликт с OKX. Обвинения в манипуляции не сняты. Доверие розничных инвесторов разрушено. Низкая ликвидность токена. Риск превращения в «зомби-проект» с отличными партнёрствами без реального use case."
+  },
+  {
+    name: "Plume Network", verdict: "neutral", verdictText: "СРЕДНЯЯ–ВЫСОКАЯ",
+    prob: 62, tvlX: 5, color: "#c8b96a",
+    potential: "280K+ RWA-холдеров — крупнейшая розничная база в секторе. Apollo Global как стратег. SEC transfer agent статус. Рост 44% по on-chain RWA-стоимости за 30 дней — лучший показатель. Потенциал x5 TVL при монетизации трафика.",
+    risks: "Токен -95% от ATH, масштабные анлоки давят на цену. Критика механики наград — обвинения в gamification без реального value. Необходимость монетизировать огромный трафик в реальные доходы протокола."
+  },
+  {
+    name: "Centrifuge", verdict: "bull", verdictText: "ВЫСОКАЯ",
+    prob: 80, tvlX: 3, color: "#5ec47a",
+    potential: "V3 на 6 EVM-сетях, интеграции с Aave/Sky/Morpho. $200M от Spark — валидация качества. Первый протокол RWA-кредитования в MakerDAO. Цель $3B+ TVL к 2027. Партнёрство с S&P DJ добавляет TradFi-легитимность.",
+    risks: "Медленная токен-динамика, B2B-нарратив ограничивает retail-хайп. Конкуренция со стороны Maple в институциональном кредите. Зависимость от активности MakerDAO/Sky экосистемы."
+  },
+  {
+    name: "Maple Finance", verdict: "bull", verdictText: "ВЫСОКАЯ",
+    prob: 83, tvlX: 2, color: "#5ec47a",
+    potential: "$4.59B AUM (рост с $100M за 2 года — x46). Стратегия «двух дорог»: институциональные пулы + permissionless Syrup. Экспансия в multi-chain. MAS-лицензия Сингапура. 800 институциональных аллокаторов создают барьер входа.",
+    risks: "Кредитный риск — дефолты заёмщиков. Зависимость от рыночного цикла (в медвежьем — спрос на кредит падает). Токен SYRUP несёт репутационный груз 2022 года. Конкуренция со стороны Centrifuge и TradFi-банков."
+  },
+  {
+    name: "Superstate", verdict: "bull", verdictText: "ВЫСОКАЯ",
+    prob: 82, tvlX: 2.5, color: "#5ec47a",
+    potential: "a16z-backing, команда ex-Compound, USCC/USTB продукты с $730M+. Нет токена = нет токсичности. Победа в Spark Grand Prix ($200M). Рост вместе с институциональным спросом на трежерис-доходность. Возможный IPO или публичный токен в 2027.",
+    risks: "Без публичного токена — ограниченная дистрибуция в DeFi. Зависимость от процентных ставок ФРС (при снижении доходность трежерис падает). Конкуренция от BlackRock BUIDL и Franklin Templeton FOBXX."
+  },
+  {
+    name: "Clearpool", verdict: "neutral", verdictText: "НИШЕВАЯ",
+    prob: 60, tvlX: 2, color: "#c8b96a",
+    potential: "Port ETF-model уникален в секторе — нет прямых аналогов. Ozean L2 может создать compliance-инфраструктуру. Jane Street партнёрство добавляет институциональные рельсы. MAS-лицензия открывает азиатские рынки.",
+    risks: "Риск uncollateralized кредитования — исторически высокий default rate. Малый MCap ограничивает партнёрства. CPOOL токен — нет ликвидности. Зависимость от нескольких крупных заёмщиков."
+  }
+];
+
+// ---- RENDER PROJECTS ----
+function renderProjects() {
+  const container = document.getElementById('proj-panels');
+  projects.forEach((p, i) => {
+    const tags = [];
+    for (let j = 0; j < p.tags.length; j += 2) {
+      tags.push(`<span class="tag tag-${p.tags[j]}">${p.tags[j+1]}</span>`);
+    }
+    const scoreLabels = {tvl:'TVL / AUM', institution:'Институц. доверие', compliance:'Regulatory fit', community:'Активность комьюнити', innovation:'Инновационность', safety:'Безопасность'};
+    const scoreColors = {tvl:'#4a8fff', institution:'#5ec47a', compliance:'#c8b96a', community:'#e07060', innovation:'#a07fde', safety:'#5ec47a'};
+    const scores = Object.entries(p.scores).map(([k,v]) => `
+      <div class="score-item">
+        <span class="score-name">${scoreLabels[k]}</span>
+        <div class="score-track"><div class="score-fill" style="width:${v}%;background:${scoreColors[k]}"></div></div>
+        <span class="score-num">${v}</span>
+      </div>`).join('');
+    const products = p.products.map(x => `<li>${x}</li>`).join('');
+    const investors = p.investors.map(x => `<li>${x}</li>`).join('');
+    const exchanges = p.exchanges.map(x => `<li>${x}</li>`).join('');
+    const milestones = p.milestones.map(x => `<li>${x}</li>`).join('');
+
+    container.innerHTML += `
+    <div class="proj-panel ${i===0?'active':''}" id="proj-${i}">
+      <div class="proj-grid">
+        <div>
+          <div class="proj-main">
+            <div class="proj-accent-bar" style="background:${p.color}"></div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+              <div class="avatar" style="background:${p.color}18;color:${p.color}">${p.initials}</div>
+              <div>
+                <div class="proj-name">${p.name}</div>
+                <div class="proj-type">${p.type}</div>
+              </div>
+            </div>
+            <div class="proj-metrics">
+              <div class="pm"><div class="pm-label">TVL / AUM</div><div class="pm-val">${p.tvl}</div></div>
+              <div class="pm"><div class="pm-label">Market Cap</div><div class="pm-val">${p.mcap}</div></div>
+              <div class="pm"><div class="pm-label">ATH цена</div><div class="pm-val">${p.ath}</div></div>
+              <div class="pm"><div class="pm-label">Текущая цена</div><div class="pm-val">${p.cur}</div></div>
+            </div>
+            <div class="tags">${tags.join('')}</div>
+            <p class="proj-desc">${p.approach}</p>
+            <hr class="soft">
+            <div style="margin-bottom:16px">
+              <h3 style="font-size:13px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Оценки (из 100)</h3>
+              ${scores}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <h3 style="font-size:13px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Продукты</h3>
+            <ul class="list-block">${products}</ul>
+          </div>
+          <div class="card">
+            <h3 style="font-size:13px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Инвесторы</h3>
+            <ul class="list-block">${investors}</ul>
+          </div>
+          <div class="card">
+            <h3 style="font-size:13px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Биржи & платформы</h3>
+            <ul class="list-block">${exchanges}</ul>
+          </div>
+          <div class="card">
+            <h3 style="font-size:13px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px">Ключевые вехи</h3>
+            <ul class="list-block">${milestones}</ul>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+
+// ---- RENDER SOCIAL ----
+function renderSocial() {
+  const container = document.getElementById('social-cards');
+  socialData.forEach(s => {
+    const tags = s.tags.map(t => `<span class="tag tag-${t.c}">${t.t}</span>`).join('');
+    container.innerHTML += `
+    <div class="social-card">
+      <div class="social-header">
+        <div class="avatar" style="background:${s.colorBg};color:${s.color}">${s.initials}</div>
+        <div>
+          <div style="font-family:var(--font-head);font-size:15px;font-weight:600;color:var(--text)">${s.name}</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:2px">X: ${s.followers}</div>
+        </div>
+      </div>
+      <div class="tags">${tags}</div>
+      <div style="display:flex;align-items:center;gap:10px;margin:14px 0 6px">
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">Настроение</span>
+        <div style="flex:1;height:3px;background:var(--subtle);border-radius:2px;overflow:hidden">
+          <div style="width:${s.sentiment}%;height:100%;background:${s.sentimentColor};border-radius:2px"></div>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:12px;color:${s.sentimentColor}">${s.sentiment}/100</span>
+      </div>
+      <div class="social-text">${s.text}</div>
+    </div>`;
+  });
+}
+
+// ---- RENDER FORECAST ----
+function renderForecast() {
+  const container = document.getElementById('forecast-cards');
+  forecastData.forEach(f => {
+    const cls = f.verdict === 'bull' ? 'fc-bull' : f.verdict === 'bear' ? 'fc-bear' : 'fc-neutral';
+    const vcls = f.verdict === 'bull' ? 'verdict-bull' : f.verdict === 'bear' ? 'verdict-bear' : 'verdict-neutral';
+    container.innerHTML += `
+    <div class="fc-card ${cls}">
+      <div class="fc-name">${f.name}</div>
+      <span class="verdict ${vcls}">${f.verdictText}</span>
+      <p class="fc-text"><strong style="font-family:var(--font-head);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:6px">Потенциал</strong>${f.potential}</p>
+      <p class="fc-text"><strong style="font-family:var(--font-head);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:6px">Риски</strong>${f.risks}</p>
+      <div class="prob-row">
+        <span class="prob-label">Вероятность</span>
+        <div class="prob-bar"><div class="prob-fill" style="width:${f.prob}%;background:${f.color}"></div></div>
+        <span class="prob-val">${f.prob}%</span>
+      </div>
+      <div class="prob-row">
+        <span class="prob-label">Потенциал TVL</span>
+        <div class="prob-bar"><div class="prob-fill" style="width:${(f.tvlX/6)*100}%;background:#4a8fff"></div></div>
+        <span class="prob-val">${f.tvlX}x</span>
+      </div>
+    </div>`;
+  });
+}
+
+// ---- SWITCH PROJECT ----
+function showProj(i) {
+  document.querySelectorAll('.proj-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  document.getElementById('proj-' + i).classList.add('active');
+  document.querySelectorAll('.ptab')[i].classList.add('active');
+}
+
+// ---- SCROLL NAV ----
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---- SCROLL PROGRESS ----
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('progress');
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  el.style.width = pct + '%';
+  // update nav pills
+  const sections = ['overview','projects','compare','social','forecast'];
+  let cur = 0;
+  sections.forEach((s, i) => {
+    const el = document.getElementById(s);
+    if (el && el.getBoundingClientRect().top < 120) cur = i;
+  });
+  document.querySelectorAll('.nav-pill').forEach((p, i) => p.classList.toggle('active', i === cur));
+});
+
+// ---- CHARTS ----
+function initCharts() {
+  const gridColor = 'rgba(255,255,255,0.06)';
+  const tickColor = '#7a7888';
+
+  new Chart(document.getElementById('sectorChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Частный кредит','Трежерис & облигации','Недвижимость','Акции & ETF','Прочее'],
+      datasets: [{
+        data: [18.9, 9.0, 1.5, 0.8, 0.8],
+        backgroundColor: ['#5ec47a','#4a8fff','#c8b96a','#a07fde','#7a7888'],
+        borderRadius: 4,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'IBM Plex Mono', size: 11 } } },
+        y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'IBM Plex Mono', size: 11 }, callback: v => '$' + v + 'B' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('tvlChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Maple Finance','Ondo Finance','Centrifuge','Superstate','MANTRA','Clearpool','Plume'],
+      datasets: [{
+        data: [4.59, 2.75, 1.0, 0.31, 0.30, 0.20, 0.047],
+        backgroundColor: ['#e07060','#4a8fff','#a07fde','#a07fde','#c8b96a','#4a8fff','#5ec47a'],
+        borderRadius: 3, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'IBM Plex Mono', size: 11 }, callback: v => '$' + v + 'B' } },
+        y: { grid: { display: false }, ticks: { color: '#f0eee8', font: { family: 'Syne', size: 12, weight: '600' } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: {
+      labels: ['TVL/AUM','Институц.','Compliance','Комьюнити','Инновации','Безопасность'],
+      datasets: [
+        { label: 'Ondo', data: [95,98,95,72,85,80], borderColor: '#4a8fff', backgroundColor: 'rgba(74,143,255,0.08)', pointBackgroundColor: '#4a8fff', pointRadius: 3 },
+        { label: 'Plume', data: [30,55,70,80,90,32], borderColor: '#5ec47a', backgroundColor: 'rgba(94,196,122,0.08)', pointBackgroundColor: '#5ec47a', pointRadius: 3 },
+        { label: 'MANTRA', data: [52,65,80,35,72,22], borderColor: '#c8b96a', backgroundColor: 'rgba(200,185,106,0.08)', pointBackgroundColor: '#c8b96a', pointRadius: 3 },
+        { label: 'Centrifuge', data: [80,88,82,62,78,78], borderColor: '#a07fde', backgroundColor: 'rgba(160,127,222,0.08)', pointBackgroundColor: '#a07fde', pointRadius: 3 },
+        { label: 'Maple', data: [98,90,78,68,72,70], borderColor: '#e07060', backgroundColor: 'rgba(224,112,96,0.08)', pointBackgroundColor: '#e07060', pointRadius: 3 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { r: { min: 0, max: 100, grid: { color: gridColor }, angleLines: { color: gridColor }, ticks: { display: false }, pointLabels: { color: tickColor, font: { family: 'IBM Plex Mono', size: 10 } } } }
+    }
+  });
+
+  new Chart(document.getElementById('socialChart'), {
+    type: 'bar',
+    data: {
+      labels: ['MANTRA','Ondo','Plume','Maple','Centrifuge','Clearpool','Superstate'],
+      datasets: [
+        { label: 'Подписчики (тыс.)', data: [402, 180, 120, 95, 70, 40, 20], backgroundColor: '#4a8fff', borderRadius: 3 },
+        { label: 'Настроение (0–100)', data: [38, 72, 65, 74, 70, 52, 80], backgroundColor: '#5ec47a', borderRadius: 3 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#f0eee8', font: { family: 'Syne', size: 12 } } },
+        y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'IBM Plex Mono', size: 11 } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('forecastChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Ondo','Maple','Superstate','Centrifuge','Plume','Clearpool','MANTRA'],
+      datasets: [
+        { label: 'Вероятность успеха (%)', data: [88, 83, 82, 80, 62, 60, 32], backgroundColor: ['#5ec47a','#5ec47a','#5ec47a','#5ec47a','#c8b96a','#c8b96a','#e07060'], borderRadius: 3, yAxisID: 'y' },
+        { label: 'Потенциал роста TVL (x)', data: [3, 2, 2.5, 3, 5, 2, 1.5], backgroundColor: 'rgba(74,143,255,0.35)', borderRadius: 3, yAxisID: 'y2' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#f0eee8', font: { family: 'Syne', size: 12 } } },
+        y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'IBM Plex Mono', size: 11 }, callback: v => v + '%' }, max: 100 },
+        y2: { position: 'right', grid: { display: false }, ticks: { color: '#4a8fff', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => v + 'x' }, max: 6 }
+      }
+    }
+  });
+}
+
+// ---- INIT ----
+renderProjects();
+renderSocial();
+renderForecast();
+initCharts();
+</script>
+</body>
+</html>
